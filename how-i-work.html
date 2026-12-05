@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Marcus Green: engineering decisions, developer platforms, browser architecture, and performance case studies.">
+  <title>Marcus Green | Approach and leadership</title>
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container topbar">
+    <a class="brand" aria-label="Marcus Green, overview" href="index.html"><span class="brand-symbol">MG</span><span>Marcus Green <small>Engineering work</small></span></a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Overview</a>
+      <a href="index.html#work-list">Work</a>
+      <a href="how-i-work.html" aria-current="page">Approach &amp; leadership</a>
+      <a href="codex.html">Codex template</a>
+      <a href="mailto:marcusfgreen@gmail.com">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="v6-route-intro"><div class="container"><p class="overline">ENGINEERING WORK / DEEP DIVE</p><h1 class="route-intro-copy">How I approach problems and contribute to teams</h1></div></div><section class="section approach-section" id="approach"><div class="container">
+<div class="section-heading"><div><p class="overline">01 / HOW I WORK</p><h2>Thinking, planning, reviewing, building</h2></div><p class="section-description">The kind of work I enjoy, regardless of the language or framework.</p></div>
+<div class="approach-grid"><div class="approach-intro"><p>I like reducing a problem to something understandable before solving it. Who is affected? What actually needs to change? What can we reuse? What does the schedule allow? And what will this decision cost us later?</p>
+<p>Sometimes I take the implementation myself. Sometimes the most useful contribution is a technical review, a clearer breakdown, or helping another developer find a path through the problem. I enjoy those parts of engineering just as much.</p>
+<p>I prefer a straightforward solution over a clever one, but I don't confuse straightforward with cutting corners. Some problems need a better foundation; some need a small fix that leaves the rest alone.</p></div>
+<div class="approach-check"><p class="diagram-label">Questions that shape a decision</p>
+<div class="check-row"><span>01</span><div><strong>What are we actually solving?</strong><p>Find the underlying problem, not just the visible symptom.</p></div></div>
+<div class="check-row"><span>02</span><div><strong>What constrains the work?</strong><p>Consider time, scope, existing behavior, users, dependencies, and maintainability.</p></div></div>
+<div class="check-row"><span>03</span><div><strong>Which approach earns its cost?</strong><p>Compare targeted changes with broader designs, including what each leaves unresolved.</p></div></div>
+<div class="check-row"><span>04</span><div><strong>How do we deliver it?</strong><p>Break down the work, get input, review implementation, test, and adjust when new information arrives.</p></div></div>
+</div></div>
+<p class="approach-foot">These aren't guarantees of a perfect answer. They're the questions I use to make decisions under real constraints. The examples below show where that thinking has mattered.</p>
+</div></section><section class="section decision-notes" id="decisions"><div class="container">
+<div class="section-heading"><div><p class="overline">04 / DECISIONS &amp; TRADEOFFS</p><h2>Sometimes the right answer is less architecture</h2></div><p class="section-description">Two shorter examples that show how the size of the solution should change with the problem.</p></div>
+<div class="decision-grid">
+<article class="decision-card"><span class="case-label">LONGER TERM RISK</span><h3>Data comparison across components</h3><p>As comparison work expanded toward row and cell differences, I questioned whether normalization and comparison logic should keep growing in the frontend. I documented a path toward one authoritative comparison contract instead of allowing multiple layers to make inconsistent decisions.</p><p class="decision-reflection"><strong>What I was weighing:</strong> more design work now against maintaining divergent logic later. This was a documented direction, not a claim that the proposed architecture was fully implemented.</p></article>
+<article class="decision-card"><span class="case-label">AVOIDING UNNECESSARY ABSTRACTION</span><h3>A focused resizing change</h3><p>For an Actions and Tokens resizing task, I took the opposite position: the requirement was narrow enough that a general column-sizing framework would add complexity without enough immediate value.</p><p class="decision-reflection"><strong>What I was weighing:</strong> the benefit of future flexibility against the scope, testing, and maintenance cost of a more general solution.</p></article>
+</div><div class="decision-conclusion"><strong>Same principle, different choices.</strong><p>I don't have a fixed preference for a large architecture or a minimal patch. I want the scope of the solution to match the problem, the time available, and the consequences of getting it wrong.</p></div>
+</div></section><section class="section leadership-section" id="leadership"><div class="container">
+<div class="section-heading"><div><p class="overline">05 / LEADING THE WORK</p><h2>Technical leadership is more than writing the critical code</h2></div><p class="section-description">Experience in delivery planning, collaborative design, reviews, and helping engineers grow.</p></div>
+<div class="lead-grid">
+<div class="lead-context"><h3>Technical Lead, Client Delivery</h3><p>I coordinated technical delivery for up to five developers building applications for financial institutions. I translated client needs into designs, estimates, prioritized work and delivery plans, while working with QA, business analysts, a project manager and an architect.</p><p>That included code review, troubleshooting, mentoring, progress updates and escalating blockers. These were technical leadership responsibilities, not direct people management.</p></div>
+<div class="lead-context"><h3>Core Software Development</h3><p>While building core systems, I also worked through requirements, reviewed technical documentation and designs, broke features into implementable tasks, coordinated work with Product and QA, and demonstrated results.</p><p>Earlier on the team, I mentored developers who were newer to JavaScript and helped them become more independent contributors. Collaboration and review weren't separate from the engineering work; they were often how we found a better implementation.</p></div>
+</div>
+<p class="lead-close">The part I enjoy most is having enough room to think: understand a problem, sketch an approach, challenge assumptions, hear other ideas, and then get something useful delivered.</p>
+</div></section><section class="section supporting" id="systems"><div class="container"><div class="section-heading"><div><p class="overline">06 / SUPPORTING SYSTEMS</p><h2>Engineering across the boundaries</h2></div><p class="section-description">I follow problems into the services, runtime and release systems when that's where the work leads.</p></div><div class="support-grid"><div><span class="item-id">A / AUTHENTICATION AND BACKEND</span><h3>Login, authorization and API boundaries</h3><p>Implemented parts of the Node.js authentication service including JWT handling, session and cookie flows, logging and Post/Redirect/Get. Also made supporting Java authorization and API changes.</p></div>
+<div><span class="item-id">B / RELEASE ENGINEERING</span><h3>Reducing hidden build assumptions</h3><p>Improved repeatability by putting Dockerfiles and runtime configuration under source control, strengthening artifact-to-image release steps and integrating checks through Bamboo, Jenkins, SonarQube and Playwright.</p></div>
+<div><span class="item-id">C / DIAGNOSTICS</span><h3>Keeping evidence when things fail</h3><p>Built browser diagnostics that retain events in IndexedDB, capture errors, unhandled rejections and WebSocket context, and provide deduplication and downloadable history for investigation.</p></div>
+<div><span class="item-id">D / DEVELOPER TOOLING</span><h3>Shared guidance for AI-assisted work</h3><p>Configured Codex with project instructions, reusable agent skills and architecture references. The aim was to give coding assistants better context and make their output easier to review, not to accept generated changes without scrutiny.</p></div></div></div></section>
+</main>
+<footer class="footer"><div class="container footer-flex"><span>Marcus Green · Engineering work</span><span>Professional work described conceptually. Live demos use synthetic data and independently written code.</span></div></footer>
+</body>
+</html>

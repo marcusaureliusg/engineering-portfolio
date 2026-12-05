@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Marcus Green: engineering decisions, developer platforms, browser architecture, and performance case studies.">
+  <title>Marcus Green | Performance investigation</title>
+  <link href="../styles.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container topbar">
+    <a class="brand" aria-label="Marcus Green, overview" href="../index.html"><span class="brand-symbol">MG</span><span>Marcus Green <small>Engineering work</small></span></a>
+    <nav aria-label="Primary navigation">
+      <a href="../index.html">Overview</a>
+      <a href="../index.html#work-list" aria-current="true">Work</a>
+      <a href="../how-i-work.html">Approach &amp; leadership</a>
+      <a href="../codex.html">Codex template</a>
+      <a href="mailto:marcusfgreen@gmail.com">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="v6-route-intro"><div class="container"><p class="overline">ENGINEERING WORK / DEEP DIVE</p><h1 class="route-intro-copy">Investigating performance in complex hierarchical interfaces</h1></div></div><div class="container v6-breadcrumb"><a href="../index.html#work-list">← Selected work</a><span>Professional case study / conceptual examples, no employer code</span></div><section class="section case-study" id="case-tree"><div class="container">
+<div class="case-heading"><span class="case-label">CASE STUDY 03 / PERFORMANCE ENGINEERING</span>
+<h2>Scaling an editor for very large application designs</h2>
+<p>When a development platform exposes an application's structure as a tree, the size of that structure affects much more than the number of rows on screen.</p></div>
+<div class="case-content">
+<div class="prose">
+<h3>Original problem</h3>
+<p>The browser client needed to navigate and edit nested application definitions. Large designs could contain hundreds of thousands of nodes, with workloads expected to reach one million or more. Users still needed selection, expansion, editing, and updates to behave consistently.</p>
+<p>One operation took up to about 50 seconds. Investigating it meant looking beyond the visible tree: incoming updates had to pass through application state and hierarchical processing before the interface could render the relevant rows. Virtualization alone would not address expensive work in that earlier path.</p>
+<h3>Where I investigated</h3>
+<p>I worked across state updates, expansion logic, tree processing and rendering. The aim was to reduce unnecessary computation, not merely hide the cost by mounting fewer elements.</p>
+</div>
+<div aria-label="Conceptual path from updates to visible tree rows" class="system-flow"><p class="diagram-label">Simplified cost path</p>
+<div class="flow-step">User action or incoming update</div><div aria-hidden="true" class="flow-join">↓</div>
+<div class="flow-step">Application state</div><div aria-hidden="true" class="flow-join">↓</div>
+<div class="flow-step hot">Structural processing and expansion <small>Can dominate even when relatively few rows are visible</small></div><div aria-hidden="true" class="flow-join">↓</div>
+<div class="flow-step">Rows selected for rendering</div>
+<p class="diagram-foot">Illustrative processing path based on the problem category; not a production architecture diagram.</p></div>
+</div>
+<div class="tradeoff-block"><div><h3>What each approach actually addresses</h3><p class="subtle">A retrospective tradeoff analysis. This table does not imply every option was formally prototyped.</p></div>
+<div class="table-scroll"><table><thead><tr><th>Approach</th><th>Helps with</th><th>Does not necessarily fix</th></tr></thead><tbody>
+<tr><td>Render only visible rows</td><td>DOM size and browser rendering work</td><td>The cost of constructing or updating the underlying hierarchy</td></tr>
+<tr><td>Memoize React components</td><td>Re-rendering with unchanged inputs</td><td>Expensive structural updates, data derivation and unrelated state subscriptions</td></tr>
+<tr><td>Replace the tree widget</td><td>Control over the rendering and interaction model</td><td>Upstream update costs; it would also require rebuilding mature interactions</td></tr>
+<tr><td>Optimize data and update paths</td><td>Repeated structural work and unnecessary processing</td><td>Search across very large hierarchies, which needs separate treatment</td></tr>
+</tbody></table></div></div>
+<div class="case-content second">
+<div class="prose"><h3>What I changed</h3><ul class="detail-list">
+<li><strong>Shared tree behavior.</strong> Built reusable hooks and patterns adopted throughout the browser client instead of separate solutions for each tree.</li>
+<li><strong>Cheaper updates.</strong> Improved expansion, structural updates and rendering paths so large changes did not trigger as much redundant work.</li>
+<li><strong>Search on a different execution path.</strong> Implemented worker-based filtering using flattened snapshots, incremental refinement of matching candidates and efficient substring checks. That kept expensive search computation off the UI thread.</li>
+</ul></div>
+<div class="outcome"><p class="eyebrow">Specific production measurement</p><div class="big-outcome">~99<span>%</span></div><p>One large-tree operation changed from approximately 50 seconds to 300 milliseconds.</p><hr/><p><strong>Interpretation:</strong> This was a measured processing path, not a claim that every tree action improved by 99%. Worker search is a separate optimization.</p></div>
+</div>
+<div class="case-depth"><h3>The related table problem</h3><p>The same principle appeared in tables and editors: minimizing rendered rows does not automatically minimize subscriptions, focus handling, state updates, sorting or filtering. I profiled those paths and used targeted updates and virtualization while retaining selection, drag and drop, and filtering. One measured path went from about 450 ms to 150 ms.</p><p class="evidence-boundary">Open question before publication: the precise bottleneck behind the 50-second operation and which alternatives I evaluated during the original work should be confirmed. The comparison above is a retrospective analysis, not a record of prototypes.</p></div>
+<details class="lab-details" id="tree-experiment"><summary><span><small>OPTIONAL TECHNICAL EXAMPLE 02</small><strong>Explore a synthetic tree at scale</strong><em>Expand/collapse · Web Worker filtering · mounted row counts</em></span><span aria-hidden="true" class="expand-mark">+</span></summary><div class="lab-content"><p>This independent example makes a few relevant costs observable. Try expanding one million logical nodes while watching how many DOM rows are actually mounted. The data and algorithms here are not copies of my employer's implementation.</p><div aria-label="Interactive synthetic tree demo" class="demo-app">
+<div class="demo-toolbar"><div><label for="size">Synthetic dataset</label><select id="size"><option value="10000">10,000 nodes</option><option selected="" value="50000">50,000 nodes</option><option value="250000">250,000 nodes</option><option value="1000000">1,000,000 nodes</option></select></div><div class="search-field"><label for="search">Search every node (Web Worker)</label><div class="input-control"><input autocomplete="off" id="search" placeholder="Try 'workflow' or '1042'" spellcheck="false" type="search"/><button id="search-button" type="button">Search</button></div></div><button class="ghost" id="expand-sample" type="button">Expand sample</button><button class="ghost" id="expand-all" type="button">Expand all</button><button class="ghost" id="collapse-all" type="button">Collapse all</button><button class="ghost" id="reset" type="button">Reset view</button></div>
+<div aria-live="polite" class="demo-stats"><div><span>Dataset size</span><strong id="stat-total">50,000</strong></div><div><span>Expanded view</span><strong id="stat-visible">—</strong></div><div><span>Mounted DOM rows</span><strong id="stat-mounted">—</strong></div><div><span>Search duration</span><strong id="stat-search">Not run</strong></div></div>
+<div class="demo-columns"><div class="tree-area"><div class="tree-title"><h3>Design hierarchy</h3><span id="tree-status">Choose a row or expand a branch.</span></div><div aria-label="Virtualized tree nodes" class="tree-viewport" id="tree-viewport" tabindex="0"><div class="tree-spacer" id="tree-spacer"><div class="tree-rows" id="tree-rows"></div></div></div></div><aside class="inspector"><h3>Inspection</h3><div id="inspector-body"><p>Select a node to inspect its ID, depth, and parent.</p></div><hr/><h3>Search results</h3><div class="results" id="results"><p>Search runs against all synthetic nodes, not just the expanded tree.</p></div></aside></div>
+<div class="demo-explainer"><div><strong>Traversal</strong><p>Only expanded branches enter the view. Expand all uses subtree sizes to locate rows without building a million-element visible list.</p></div><div><strong>Virtualization</strong><p>Only the rows near your scroll position are mounted in the DOM.</p></div><div><strong>Web Worker</strong><p>Search scans the entire synthetic dataset without doing that scan on the main UI thread.</p></div></div>
+<div class="demo-foot"><button class="ghost" id="compare" type="button">Compare nodes visited</button><p id="compare-result" role="status">Compare the full dataset with the nodes visited to prepare the expanded view.</p></div>
+</div><p class="fine-print"><strong>How to interpret this:</strong> The node names and hierarchy are synthetic and deterministic. The demo measures its own worker search duration and mounted rows, not the performance of any professional application. Moving work to a Worker improves responsiveness, but does not automatically make the computation itself faster.</p></div></details><details class="lab-details" id="table-experiment"><summary><span><small>OPTIONAL TECHNICAL EXAMPLE 03</small><strong>Inspect a virtualized editing table</strong><em>Filtering · sorting · selection · temporary edits</em></span><span aria-hidden="true" class="expand-mark">+</span></summary><div class="lab-content"><p>Virtualized rows still need an update model. This synthetic table keeps only nearby rows mounted while allowing record selection, filtering and editing. Its performance numbers are specific to the demo.</p><div aria-label="Interactive synthetic data table" class="demo-app table-demo">
+<div class="demo-toolbar"><div><label for="table-size">Dataset</label><select id="table-size"><option value="5000">5,000 records</option><option selected="" value="20000">20,000 records</option><option value="100000">100,000 records</option></select></div><div class="search-field"><label for="table-filter">Filter by name, team, or status</label><input autocomplete="off" id="table-filter" placeholder="Try Active, Team 3, or 1042" type="search"/></div><div><label for="table-sort">Sort</label><select id="table-sort"><option value="id">ID</option><option value="priority">Priority</option><option value="status">Status</option></select></div><button class="ghost" id="table-clear" type="button">Clear edits</button></div>
+<div class="demo-stats"><div><span>Matching records</span><strong id="table-matches">—</strong></div><div><span>Mounted DOM rows</span><strong id="table-mounted">—</strong></div><div><span>Filter / sort time</span><strong id="table-duration">—</strong></div><div><span>Edited records</span><strong id="table-edits">0</strong></div></div>
+<div class="demo-columns"><div class="tree-area"><div class="data-header"><span>ID</span><span>Name</span><span>Status</span><span>Priority</span><span>Owner</span></div><div aria-label="Virtualized data table" class="table-viewport" id="table-viewport" tabindex="0"><div class="tree-spacer" id="table-spacer"><div class="table-rows" id="table-rows"></div></div></div></div><aside class="inspector"><h3>Selected record</h3><div class="table-inspector" id="table-inspector">Choose a row to inspect and edit its status.</div><hr/><p class="small-detail">Edits are held in browser memory for this demo. No database or backend is connected.</p></aside></div>
+</div><p class="fine-print">The timer measures this demo's filtering and sorting, not the separate production improvement from 450 ms to 150 ms. Edits are temporary and remain in browser memory.</p></div></details></div></section>
+</main>
+<footer class="footer"><div class="container footer-flex"><span>Marcus Green · Engineering work</span><span>Professional work described conceptually. Live demos use synthetic data and independently written code.</span></div></footer>
+<script src="../app.js" defer></script>
+<script src="../table-demo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Marcus Green: engineering decisions, developer platforms, browser architecture, and performance case studies.">
+  <title>Marcus Green | Development platform</title>
+  <link href="../styles.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container topbar">
+    <a class="brand" aria-label="Marcus Green, overview" href="../index.html"><span class="brand-symbol">MG</span><span>Marcus Green <small>Engineering work</small></span></a>
+    <nav aria-label="Primary navigation">
+      <a href="../index.html">Overview</a>
+      <a href="../index.html#work-list" aria-current="true">Work</a>
+      <a href="../how-i-work.html">Approach &amp; leadership</a>
+      <a href="../codex.html">Codex template</a>
+      <a href="mailto:marcusfgreen@gmail.com">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="v6-route-intro"><div class="container"><p class="overline">ENGINEERING WORK / DEEP DIVE</p><h1 class="route-intro-copy">Improving an existing application development platform</h1></div></div><div class="container v6-breadcrumb"><a href="../index.html#work-list">← Selected work</a><span>Professional case study / conceptual examples, no employer code</span></div><section class="section model-section" id="model"><div class="container">
+<div class="section-heading"><div><p class="overline">02 / PRODUCT CONTEXT</p><h2>Building tools people build with</h2></div><p class="section-description">Why my work had effects beyond a single application screen.</p></div>
+<div class="model-lead"><p>At Zoot, I worked on a visual development platform used by internal delivery teams and external customers to create and maintain business applications. This is different from building a single end-user application. The users of the platform are themselves building systems for other people to use.</p>
+<p>My work involved three related areas: <strong>what users could build</strong>, <strong>how the resulting applications rendered changing data</strong>, and <strong>the development tool used to create them</strong>. I joined an established platform and expanded and improved it; I did not originate the product.</p></div>
+<div aria-label="Conceptual relationship between application authors, the authoring environment, and the applications they build" class="model-flow" role="group">
+<div class="model-stage"><span class="model-key">PEOPLE</span><h3>Application authors</h3><p>Internal delivery engineers and customer teams define and maintain business solutions.</p></div>
+<div aria-hidden="true" class="model-arrow">→</div>
+<div class="model-stage selected"><span class="model-key">AUTHORING TOOL</span><h3>Development environment</h3><p>Visual editors and configurable controls. A new React browser client is replacing the desktop tool.</p></div>
+<div aria-hidden="true" class="model-arrow">→</div>
+<div class="model-stage"><span class="model-key">APPLICATIONS BUILT WITH IT</span><h3>Business applications</h3><p>Apps that customers create, host and run. Their rendering runtime also moved from jQuery to React.</p></div>
+</div>
+<p class="model-caption">Conceptual product model. It shows the relationship between authors, tools and resulting applications, not the internal runtime or hosting architecture.</p>
+<div class="migration-pair" aria-label="Two separate React modernization efforts">
+  <div><span class="migration-label">APPLICATION RUNTIME</span><strong>jQuery → React</strong><p>Changed how web applications built with the platform render and respond to bound data updates.</p></div>
+  <div><span class="migration-label">AUTHORING ENVIRONMENT</span><strong>Desktop tool → React browser client</strong><p>Changed where developers create and maintain applications. The desktop client is being phased out.</p></div>
+</div><p class="model-takeaway"><strong>The engineering shift:</strong> Instead of controlling every final screen or workflow, I was building the tools that let other developers design their own applications and systems. That brings different questions about flexibility, compatibility and reusable behavior.</p>
+<div class="implication-grid">
+<div><h3>A feature can be used in many applications</h3><p>A tree, repeating layout, or reusable control becomes a capability other engineers can incorporate into their own solutions. The value is not limited to a single screen I deliver.</p></div>
+<div><h3>Flexibility creates more states to support</h3><p>Configurable applications bring combinations of data, nested structures, permissions and editing behavior. A feature has to work across those combinations, not just one fixed layout.</p></div>
+<div><h3>There are two users to consider</h3><p>The person authoring an application needs capable, responsive tools. The people using the applications created through those tools depend on the underlying functionality working correctly.</p></div>
+</div>
+</div></section><section class="section case-study platform-study" id="case-platform"><div class="container">
+<div class="case-heading"><span class="case-label">CASE STUDY 01 / EXTENDING A DEVELOPMENT PLATFORM</span>
+<h2>Improving the tools other developers build with</h2>
+<p>My work affected the range of applications teams could construct, not just a single product interface.</p></div>
+<div class="case-content">
+<div class="prose"><h3>The problem I inherited</h3>
+<p>The development platform already let internal teams and customers create and host web applications. I joined an established product with a substantial backlog of defects and feature requests. People were using it while I was trying to improve it.</p>
+<p>I reviewed and prioritized that backlog, handled production issues, and worked out which changes could be made safely alongside new features. This wasn't a blank-slate rewrite.</p>
+<h3>Extending what others could create</h3>
+<p>I added and improved trees, tree tables, dynamic tables, reusable controls, and layouts that repeat over hierarchical data. I also worked on split panes, sliders, progress indicators, and drag and drop. Those features became building blocks application authors could use in their own solutions.</p>
+<h3>The tradeoff</h3>
+<p>New capabilities had to work within an existing platform and support a wide range of user-defined applications. I had to weigh feature requests against defects, preserve established behavior, and avoid spending time on abstractions that weren't needed for the work at hand.</p></div>
+<div class="decision-sheet"><p class="diagram-label">Planning and product constraints</p>
+<div class="decision-entry"><span>01 / TRIAGE</span><h3>Defects versus new capabilities</h3><p>Prioritize a large inherited backlog while continuing to support people using the product.</p></div>
+<div class="decision-entry"><span>02 / FLEXIBILITY</span><h3>Tools for many applications</h3><p>Make configurable controls useful across different data, layouts, and authoring needs.</p></div>
+<div class="decision-entry"><span>03 / DELIVERY</span><h3>Improve rather than replace</h3><p>Make targeted changes to a mature platform when a larger rewrite would not earn its cost.</p></div>
+</div>
+</div>
+<div class="case-depth" id="react-modernization"><h3>Why the web applications users built moved from jQuery to React</h3>
+<p>The platform already let customers build and run web applications whose interfaces were bound to changing data. Those applications used a jQuery-based rendering and DOM update approach. As designs grew, some data updates refreshed more of the page than necessary, and the update logic became difficult to scale and maintain. We moved the runtime for those applications to React to improve how changes were reflected in the UI.</p>
+<div class="data-update-comparison" aria-label="Conceptual comparison of how data changes reached the page">
+<div><span>EXISTING APPROACH</span><strong>Data changes</strong><p>Broad, imperative DOM updates could touch more of the page than the change required.</p></div>
+<div class="model-arrow" aria-hidden="true">→</div>
+<div><span>DESIRED APPROACH</span><strong>Component-level updates</strong><p>React gave us a declarative component model and a clearer way to update affected parts of the interface.</p></div>
+</div>
+<p>The reason for the migration was more efficient, maintainable data-driven rendering, not simply a framework change. React offered a component model that made updates easier to reason about, but it still required deliberate state ownership and render boundaries. The earlier performance issue was with our update approach, not a claim that every jQuery application performs poorly.</p>
+<p class="evidence-boundary"><strong>Scope:</strong> This explains the problem and motivation from my experience, not a claim that every DOM update was inefficient or that React alone solved all performance issues. I would need the original profiling evidence to document the exact bottlenecks or quantify the runtime migration's performance impact.</p>
+</div>
+<div class="case-depth" id="desktop-editor-investigation"><h3>The thick client’s live web editor: a backend problem behind a slow preview</h3><div class="depth-row"><div>
+<p><strong>What the editor did.</strong> Inside the desktop development tool, the web editor showed a live preview of the application being built. Authors could see their changes and even edit directly in that preview. It was part of the authoring experience, not the runtime used when customers ran their finished web applications.</p>
+<p><strong>What I found.</strong> One loading path took roughly four minutes. I investigated beyond the visible editor and identified backend work running on the wrong thread. That finding led to a backend fix. After the change, the same loading path took about ten seconds.</p>
+<p><strong>Why the distinction matters.</strong> The symptom appeared in a visual editor, but the effective fix was in backend thread handling. This result should not be credited to either React migration.</p>
+<p class="evidence-boundary"><strong>Scope:</strong> This describes one observed loading path, not the overall platform. The exact backend operation, thread type, and fix implementation are not documented here and should not be inferred.</p></div><div class="inline-stat"><span>~4 min</span><b aria-hidden="true">↓</b><strong>~10 s</strong><small>Desktop web editor preview load</small></div></div></div>
+</div></section>
+</main>
+<footer class="footer"><div class="container footer-flex"><span>Marcus Green · Engineering work</span><span>Professional work described conceptually. Live demos use synthetic data and independently written code.</span></div></footer>
+</body>
+</html>

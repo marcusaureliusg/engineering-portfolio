@@ -1,0 +1,12 @@
+{
+  "name": "marcus-engineering-portfolio",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Engineering case studies and independent demos",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

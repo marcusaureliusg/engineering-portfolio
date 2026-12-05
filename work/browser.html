@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Marcus Green: engineering decisions, developer platforms, browser architecture, and performance case studies.">
+  <title>Marcus Green | Browser client</title>
+  <link href="../styles.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container topbar">
+    <a class="brand" aria-label="Marcus Green, overview" href="../index.html"><span class="brand-symbol">MG</span><span>Marcus Green <small>Engineering work</small></span></a>
+    <nav aria-label="Primary navigation">
+      <a href="../index.html">Overview</a>
+      <a href="../index.html#work-list" aria-current="true">Work</a>
+      <a href="../how-i-work.html">Approach &amp; leadership</a>
+      <a href="../codex.html">Codex template</a>
+      <a href="mailto:marcusfgreen@gmail.com">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="v6-route-intro"><div class="container"><p class="overline">ENGINEERING WORK / DEEP DIVE</p><h1 class="route-intro-copy">Designing and building the browser authoring client</h1></div></div><div class="container v6-breadcrumb"><a href="../index.html#work-list">← Selected work</a><span>Professional case study / conceptual examples, no employer code</span></div><section class="section case-study" id="case-client"><div class="container">
+<div class="case-heading"><span class="case-label">CASE STUDY 02 / CLIENT ARCHITECTURE</span>
+<h2>Rebuilding the development environment in the browser</h2>
+<p>This was a separate React project. The first changed how applications built on the platform run. This one rebuilt the development environment used to author those applications. The new browser client carries forward the desktop tool's capabilities and adds improvements; the desktop client is being phased out.</p></div>
+<div class="case-content">
+<div class="prose">
+<h3>The engineering problem</h3>
+<p>Moving the authoring environment out of a longstanding desktop client meant preserving complex workflows for navigating application structures, editing definitions, managing permissions and building web applications. This was more than rebuilding the visual shell. Both clients must be understood during the transition.</p>
+<h3>My ownership</h3>
+<p>I advocated for a standalone React client and designed and implemented major portions of it over several years. I set up the initial repository and routing, implemented shared WebSocket communication and backend integration, and designed the boot state machine used to coordinate dependent initialization. I continued building editors and application features beyond the initial setup.</p>
+<p>I also led design discussions and implementation planning with Product, QA, architects, and other engineers. I broke work into developer and QA tasks, reviewed approaches and code, and mentored newer developers as they gained JavaScript experience. Those conversations were part of how we made decisions, not a substitute for owning the implementation.</p>
+<h3>The point of the architecture</h3>
+<p>The browser client needed a reliable way to become ready, receive server events, manage shared application state and support many different authoring workflows. Those concerns should be handled consistently rather than reinvented inside each editor.</p>
+</div>
+<div class="architecture"><p class="diagram-label">Engineering areas, not a full system diagram</p><div class="arch-box"><strong>React authoring client</strong><span>Routing · shared editing patterns · application state</span></div><div class="arch-row"><span>↕</span><span>↕</span></div><div class="arch-split"><div class="arch-box"><strong>Shared communication</strong><span>WebSocket requests, responses and server push</span></div><div class="arch-box"><strong>Startup coordination</strong><span>Ordered prerequisites and explicit readiness</span></div></div><div class="arch-row"><span>↕</span><span>↕</span></div><div class="arch-box"><strong>Supporting services and deployment</strong><span>Node.js authentication · Java APIs · Docker · NGINX · Kubernetes</span></div><p class="diagram-foot">Conceptual grouping of systems I worked on; it does not reproduce proprietary deployment or protocol details.</p></div>
+</div>
+<div class="tradeoff-block"><div><h3>Decisions with consequences</h3><p class="subtle">These decisions come from my work; the consequences explain why the choices mattered.</p></div>
+<div class="table-scroll"><table><thead><tr><th>Question</th><th>Approach</th><th>Tradeoff</th></tr></thead><tbody>
+<tr><td>Where should the new client live?</td><td>A standalone React application rather than building the entire new editor within the existing application builder.</td><td>More control over client architecture and dependencies, with the additional responsibility of integrating services and deployment.</td></tr>
+<tr><td>How should startup be coordinated?</td><td>Explicit states for prerequisites instead of assuming asynchronous responses arrive in a safe order.</td><td>More state logic to maintain, but readiness becomes inspectable and unexpected messages can be handled deliberately.</td></tr>
+<tr><td>How should the team share UI work?</td><td>An early monorepo and component library helped standardize a transition between teams.</td><td>The separate library later added unnecessary overhead, so we moved away from it when direct collaboration became practical.</td></tr>
+</tbody></table></div></div>
+<div class="case-depth"><h3>Why the startup sequence deserves its own example</h3><p>Establishing a WebSocket connection does not mean the application has all the information required to render meaningful authoring workflows. Security context, preferences, display properties and application context have dependencies. A readiness state keeps those dependencies explicit.</p><p class="evidence-boundary"><strong>Scope:</strong> The interactive model below illustrates dependency gating and unexpected messages. Its simulated protocol is not production code.</p></div>
+<div class="decision-story" id="case-component-library">
+<div class="decision-story-label">DESIGN DECISION / WHEN THE CONSTRAINTS CHANGED</div>
+<h3>Why I introduced a component library — and why we later removed it</h3>
+<div class="story-steps">
+<div><span>Initially</span><p>When another team joined us, their JavaScript experience was limited. I set up a monorepo and a component library so the team could use common components without needing to own every implementation detail.</p></div>
+<div><span>What changed</span><p>As the team became more comfortable with JavaScript, the separate library introduced more coordination and maintenance than it saved.</p></div>
+<div><span>Decision</span><p>We dropped the library. A design that made sense at the beginning no longer justified its overhead. Preserving it simply because I created it would have been the wrong goal.</p></div>
+</div><p class="boundary">A simplified account of an actual design change. It does not describe the proprietary repository structure.</p></div><details class="lab-details" id="boot-experiment"><summary><span><small>OPTIONAL TECHNICAL EXAMPLE 01</small><strong>Inspect a dependency-gated startup sequence</strong><em>Locally simulated messages · event trace · no authentication service</em></span><span aria-hidden="true" class="expand-mark">+</span></summary><div class="lab-content"><p>The following interactive model uses synthetic messages and simplified states. Send an expected, early or duplicate response and inspect what happens to readiness.</p><div aria-label="Illustrative browser startup state machine" class="boot-demo demo-app">
+<div class="boot-controls"><button class="action-inline" id="boot-start" type="button">Start connection</button><button class="ghost" id="boot-next" type="button">Deliver expected response</button><button class="ghost" id="boot-early" type="button">Deliver early response</button><button class="ghost" id="boot-duplicate" type="button">Repeat last response</button><button class="ghost" id="boot-reset" type="button">Reset</button></div>
+<div class="boot-body"><div class="boot-readout"><p class="eyebrow">Current state</p><strong id="boot-stage">Idle</strong><p id="boot-status">Start the simulated connection to begin.</p><div class="pending-request" id="boot-request">No pending request</div><ol class="boot-steps"><li>Security context</li><li>Preferences</li><li>Display properties</li><li>Application context</li><li>Ready</li></ol></div><div class="boot-log"><h4>Event trace</h4><div aria-live="polite" id="boot-log"><p>No events yet.</p></div></div></div>
+</div><p class="fine-print"><strong>Interpretation:</strong> An explicit state sequence makes ordering visible. This is an educational model, not a copy of Zoot's message format or a real login flow.</p></div></details></div></section>
+</main>
+<footer class="footer"><div class="container footer-flex"><span>Marcus Green · Engineering work</span><span>Professional work described conceptually. Live demos use synthetic data and independently written code.</span></div></footer>
+<script src="../boot-demo.js" defer></script>
+</body>
+</html>

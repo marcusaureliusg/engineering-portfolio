@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Marcus Green: engineering decisions, developer platforms, browser architecture, and performance case studies.">
+  <title>Marcus Green | Engineering work</title>
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container topbar">
+    <a class="brand" aria-label="Marcus Green, overview" href="index.html"><span class="brand-symbol">MG</span><span>Marcus Green <small>Engineering work</small></span></a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="#work-list">Work</a>
+      <a href="how-i-work.html">Approach &amp; leadership</a>
+      <a href="codex.html">Codex template</a>
+      <a href="mailto:marcusfgreen@gmail.com">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="intro section" id="home-top">
+  <div class="container intro-grid">
+    <div>
+      <p class="overline">MARCUS GREEN / SOFTWARE ENGINEERING</p>
+      <h1>Building software that helps other people build.</h1>
+      <p class="intro-text">I work on software that other developers use to build applications. At Zoot, that has meant expanding an application builder, improving how the resulting web apps run, and designing much of the new React client that is replacing the desktop development tool.</p>
+      <p class="intro-secondary">I enjoy design and investigation as much as implementation: understanding constraints, comparing approaches, collaborating with other engineers, and finding a workable path to delivery.</p>
+      <div class="intro-actions"><a class="action primary" href="#work-list">See selected work <span aria-hidden="true">↗</span></a><a class="action secondary" href="how-i-work.html">How I approach problems</a></div>
+    </div>
+    <aside class="evidence" aria-label="Measured outcomes from specific production workflows">
+      <p class="eyebrow">Selected production results</p>
+      <div class="measure"><span class="measurement">~50 s <span class="arrow">→</span> ~0.3 s</span><p>One large tree operation after changes to processing and updates.</p></div>
+      <div class="measure"><span class="measurement">~4 min <span class="arrow">→</span> ~10 s</span><p>Load time for the desktop tool’s interactive web editor after a backend threading fix.</p></div>
+      <p class="disclaimer">Measured workflows, not overall product speed. Case studies use conceptual diagrams and omit proprietary code.</p>
+    </aside>
+  </div>
+</section>
+<section class="section index" id="work-list" tabindex="-1"><div class="container">
+  <div class="section-heading"><div><p class="overline">SELECTED WORK</p><h2>Three problems, three different approaches</h2></div><p class="section-description">Short summaries here. Technical details, constraints, and decisions are available in each case study.</p></div>
+  <div class="index-grid">
+    <a class="index-item" href="work/platform.html"><span class="index-number">01 / PRODUCT AND PLATFORM</span><h3>Tools for creating applications</h3><p>Expanded what users could build, and worked on moving the resulting applications from a jQuery-based runtime to React.</p><span class="index-meta">Platform context · configurable UI <span aria-hidden="true">↗</span></span></a>
+    <a class="index-item" href="work/browser.html"><span class="index-number">02 / ARCHITECTURE</span><h3>Replacing the desktop development tool</h3><p>Designed and built major portions of a React browser client as the desktop tool is phased out.</p><span class="index-meta">React · WebSockets · architecture <span aria-hidden="true">↗</span></span></a>
+    <a class="index-item" href="work/performance.html"><span class="index-number">03 / INVESTIGATION</span><h3>Working with very large designs</h3><p>Investigated expensive tree operations and built reusable approaches to rendering, structural updates, and search.</p><span class="index-meta">Performance · large data · tests <span aria-hidden="true">↗</span></span></a>
+  </div>
+</div></section>
+<section class="section v6-summary" id="how-i-work-short"><div class="container">
+ <div class="section-heading"><div><p class="overline">BEYOND THE IMPLEMENTATION</p><h2>Deciding what the work actually needs</h2></div><p class="section-description">Planning, review, mentoring, and technical design are part of the work, not extras.</p></div>
+ <div class="v6-brief-grid">
+  <div><p><strong>Investigate first.</strong> Trace the problem far enough to distinguish symptoms from causes.</p></div>
+  <div><p><strong>Match the solution to the constraint.</strong> Sometimes that means changing an architecture; sometimes it means avoiding one.</p></div>
+  <div><p><strong>Help the team deliver.</strong> Clarify requirements, review work, mentor, and adapt when new information appears.</p></div>
+ </div>
+ <p class="v6-bottom-link"><a href="how-i-work.html">Read concrete design decisions and leadership examples →</a></p>
+</div></section>
+<section class="section v6-project" id="starter-project"><div class="container">
+ <div class="section-heading"><div><p class="overline">INDEPENDENT PROJECT / REUSABLE TOOLING</p><h2>A small Codex-ready project template</h2></div><p class="section-description">A practical example of how I organize work with an AI coding assistant without relying on it to make every decision.</p></div>
+ <div class="v6-project-grid">
+  <div><p>The repository includes concise project instructions, architecture and decision notes, and a focused review skill. This portfolio is its first example project, with actual checks that run independently of the agent.</p><p><strong>Why keep it small?</strong> Instructions and abstractions have a cost. I'll only add conventions when a project gives me a reason.</p><a class="action secondary" href="codex.html">Inspect the repository structure <span aria-hidden="true">↗</span></a></div>
+  <div class="v6-code-preview"><pre aria-label="Project template layout">AGENTS.md
+README.md
+docs/
+  architecture.md
+  decisions.md
+  verification.md
+.agents/skills/review-change/
+  SKILL.md</pre></div>
+ </div>
+</div></section>
+<section class="section contact" id="contact"><div class="container contact-grid"><div><p class="overline">CONTACT</p><h2>Open to work where the problems are worth understanding.</h2><p>Senior software engineering, development platforms, architecture, performance, technical design, and collaborative delivery.</p></div><div class="contact-actions"><a class="action primary" href="mailto:marcusfgreen@gmail.com">Email me <span aria-hidden="true">↗</span></a><p>Bozeman, Montana · U.S. remote</p></div></div></section>
+</main>
+<footer class="footer"><div class="container footer-flex"><span>Marcus Green · Engineering work</span><span>Professional work described conceptually. Live demos use synthetic data and independently written code.</span></div></footer>
+</body>
+</html>

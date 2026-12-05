@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Marcus Green: engineering decisions, developer platforms, browser architecture, and performance case studies.">
+  <title>Marcus Green | Codex template</title>
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container topbar">
+    <a class="brand" aria-label="Marcus Green, overview" href="index.html"><span class="brand-symbol">MG</span><span>Marcus Green <small>Engineering work</small></span></a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Overview</a>
+      <a href="index.html#work-list">Work</a>
+      <a href="how-i-work.html">Approach &amp; leadership</a>
+      <a href="codex.html" aria-current="page">Codex template</a>
+      <a href="mailto:marcusfgreen@gmail.com">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="section v6-tooling"><div class="container">
+ <p class="overline">INDEPENDENT ENGINEERING WORK</p><h1>Codex as part of a reviewable workflow</h1>
+ <p class="v6-lead">The goal isn't to show that an agent can produce code. It's to show the boundaries, documentation, and checks that help make changes understandable and reviewable.</p>
+ <div class="v6-brief-grid">
+  <div><h3>Project context</h3><p><code>AGENTS.md</code> points to architecture and verification documents without repeating them in every prompt.</p></div>
+  <div><h3>Focused review</h3><p>A single <code>SKILL.md</code> describes when and how to review a change, including regressions and the cost of new abstractions.</p></div>
+  <div><h3>Independent checks</h3><p>The portfolio consumer adds runnable Node tests and CI. Passing a test doesn't replace human review, but it does create objective evidence.</p></div>
+ </div>
+ <div class="v6-tooling-sections">
+ <div><h2>Reusable template</h2><p>Intentionally framework-neutral. No default auth stack, CI vendor, or Kubernetes configuration. Those choices belong to the project's requirements.</p>
+ <pre class="v6-pre">engineering-starter/
+├── AGENTS.md
+├── README.md
+├── docs/
+│   ├── architecture.md
+│   ├── decisions.md
+│   └── verification.md
+└── .agents/skills/review-change/SKILL.md</pre>
+ <p>The <a href="https://github.com/marcusaureliusg/engineering-starter">engineering-starter repository</a> is published as a GitHub template.</p></div>
+ <div><h2>Applied to this portfolio</h2><p>I used the template with Codex to review this portfolio, import its source, and move it to six static HTML pages. The portfolio adds project-specific architecture notes, a decision log, and verification instructions.</p>
+ <p>Case studies describe previous professional work. The live demos use synthetic data and separately written code. We don't pretend these examples reproduce a company's proprietary implementation.</p>
+ <p class="v6-note">The migration was checked with the Node test suite and browser checks for direct links, keyboard navigation, and demo behavior.</p></div>
+ </div>
+ <p class="v6-bottom-link"><a href="index.html">← Back to overview</a></p>
+</div></section>
+</main>
+<footer class="footer"><div class="container footer-flex"><span>Marcus Green · Engineering work</span><span>Professional work described conceptually. Live demos use synthetic data and independently written code.</span></div></footer>
+</body>
+</html>
